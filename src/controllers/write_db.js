@@ -1,22 +1,22 @@
 var FormData = require('form-data');
-const fetch = require("node-fetch");
+const fetch = require('node-fetch');
 
-const { validationResult } = require("express-validator/check");
+const { validationResult } = require('express-validator/check');
 
 //const Book = require('../models/write_db.js');
-const mysqlConnection = require("../database.js");
-const isAuth = require("../middleware/is-auth"); //para ponerle restriccion de tocken a las funciones
+const mysqlConnection = require('../database.js');
+const isAuth = require('../middleware/is-auth'); //para ponerle restriccion de tocken a las funciones
 
 //npm packages for pics
-const fs = require("fs");
-const path = require("path");
-const { upload, s3 } = require("../libs/multer");
+const fs = require('fs');
+const path = require('path');
+const { upload, s3 } = require('../libs/multer');
 
 // POST agregar nuevo estado a la orden de servicio
 exports.post_os_status = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -28,7 +28,7 @@ exports.post_os_status = (req, res, next) => {
   const usuario = req.body.usuario;
 
   $var_sql =
-    "INSERT INTO status_orden_servicio (orden_servicio, status, usuario) ";
+    'INSERT INTO status_orden_servicio (orden_servicio, status, usuario) ';
   $var_sql +=
     "VALUES ('" + orden_servicio + "','" + status + "','" + usuario + "') ";
   //console.log($var_sql);
@@ -37,7 +37,7 @@ exports.post_os_status = (req, res, next) => {
     if (!err) {
       res
         .status(201)
-        .json({ message_post: "Información guardada", userId: usuario });
+        .json({ message_post: 'Información guardada', userId: usuario });
       //res.json(rows);
     } else {
       console.log(err);
@@ -49,7 +49,7 @@ exports.post_os_status = (req, res, next) => {
 exports.post_os_image = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -62,14 +62,26 @@ exports.post_os_image = (req, res, next) => {
   const estado = req.body.estado;
   const descripcion = req.body.descripcion;
 
-  $var_sql = "INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)";
-  $var_sql += " VALUES ('" + orden_servicio + "','" + nombre + "','" + url + "','" + estado + "','" + descripcion + "') ";
+  $var_sql =
+    'INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)';
+  $var_sql +=
+    " VALUES ('" +
+    orden_servicio +
+    "','" +
+    nombre +
+    "','" +
+    url +
+    "','" +
+    estado +
+    "','" +
+    descripcion +
+    "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res.status(201).json({
-        message_post: "Imagen guardada",
+        message_post: 'Imagen guardada',
         orden_servicio: orden_servicio,
         nombre: nombre,
       });
@@ -82,26 +94,25 @@ exports.post_os_image = (req, res, next) => {
 
 // POST comentarios de proveedor, en base a cierta orden
 exports.post_comment_proveedor = (req, res, next) => {
-  
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
   }
   //parametros, values to insert
-  const nombre_mov = "comentario";
+  const nombre_mov = 'comentario';
   const orden = req.body.orden;
-  const sku = "-";
+  const sku = '-';
   const cantidad = 0;
-  const descripcion_mov = "comentario orden servicio taller";
+  const descripcion_mov = 'comentario orden servicio taller';
   const comentario = req.body.comentario;
   const usuario = req.body.usuario;
-  const estado = "";
+  const estado = '';
 
   $var_sql =
-    "INSERT INTO tb_temp_movimiento (nombre_mov, orden, sku, cantidad, descripcion_mov, comentario, usuario, estado) ";
+    'INSERT INTO tb_temp_movimiento (nombre_mov, orden, sku, cantidad, descripcion_mov, comentario, usuario, estado) ';
   $var_sql +=
     "VALUES ('" +
     nombre_mov +
@@ -115,7 +126,7 @@ exports.post_comment_proveedor = (req, res, next) => {
     descripcion_mov +
     "'," +
     mysqlConnection.escape(comentario) +
-    "," +
+    ',' +
     mysqlConnection.escape(usuario) +
     ",'" +
     estado +
@@ -126,7 +137,7 @@ exports.post_comment_proveedor = (req, res, next) => {
     if (!err) {
       res
         .status(201)
-        .json({ message_post: "Información guardada", userId: usuario });
+        .json({ message_post: 'Información guardada', userId: usuario });
       //res.json(rows);
     } else {
       console.log(err);
@@ -138,17 +149,17 @@ exports.post_comment_proveedor = (req, res, next) => {
 exports.post_comment_inactivo_os = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
   }
 
-  const nombre_mov = "comentario";
+  const nombre_mov = 'comentario';
   const orden = req.body.orden;
-  const sku = "-";
+  const sku = '-';
   const cantidad = 0;
-  const descripcion_mov = "comentario orden servicio taller";
+  const descripcion_mov = 'comentario orden servicio taller';
   const comentario = req.body.comentario;
   const usuario = req.body.usuario;
 
@@ -164,7 +175,7 @@ exports.post_comment_inactivo_os = (req, res, next) => {
     if (!err) {
       res
         .status(201)
-        .json({ message_post: "Comentario inactivo", userId: usuario });
+        .json({ message_post: 'Comentario inactivo', userId: usuario });
       //res.json(rows);
     } else {
       console.log(err);
@@ -177,31 +188,31 @@ exports.createPost2 = (req, res, next) => {
   console.log(req.body);
   //console.log(Object.entries(req.body));
   //for (var [key, value] of Object.entries(req.body[0].title)) {
-  //  console.log(key + ' ' + value); 
+  //  console.log(key + ' ' + value);
   //}
   for (var i = 0; i < req.body.length; i++) {
     const title = req.body[i].title;
     const content = req.body[i].content;
-  
-  $var_sql =
-    "INSERT INTO books (title,content ) VALUES ('" +
-    title +
-    "','" +
-    content +
-    "') ";
 
-  console.log($var_sql);
-  } 
+    $var_sql =
+      "INSERT INTO books (title,content ) VALUES ('" +
+      title +
+      "','" +
+      content +
+      "') ";
+
+    console.log($var_sql);
+  }
 
   res.status(201).json({
-    message: "msg",
+    message: 'msg',
     post: {
       _id: new Date().toISOString(),
       title: title,
-      content: content
+      content: content,
     },
   });
- /*
+  /*
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res.json(rows);
@@ -222,14 +233,14 @@ exports.ejemplo = (req, res, next) => {
      */
   const title = req.body.title;
   const content = req.body.content;
-  const imageUrl = "images/duck.jpg";
-  const creator = "Yoshio";
+  const imageUrl = 'images/duck.jpg';
+  const creator = 'Yoshio';
   //validation
   if (title.length < 3) {
     return res.status(422).json({
-      message: "Validation failed, yoyo pocos caracteres en campo titulo.",
+      message: 'Validation failed, yoyo pocos caracteres en campo titulo.',
     });
-    console.log("mensaje de error: titulo tiene menos de 30 caracteres");
+    console.log('mensaje de error: titulo tiene menos de 30 caracteres');
   }
   //Insert into Mysql
   const book = new Book(null, title, content, imageUrl, creator);
@@ -244,12 +255,12 @@ exports.ejemplo = (req, res, next) => {
 
   // Create post in db
   res.status(201).json({
-    message: "Post created successfully!",
+    message: 'Post created successfully!',
     post: {
       _id: new Date().toISOString(),
       title: title,
       content: content,
-      creator: { name: "Yoshio" },
+      creator: { name: 'Yoshio' },
       createdAt: new Date(),
     },
   });
@@ -265,13 +276,13 @@ exports.uploadFile = async (req, res, next) => {
     const orden_servicio = req.body.os;
     const nombre = req.body.nombre_pic;
     const url = req.files[i].location;
-    const estado = "1";
+    const estado = '1';
     const descripcion = req.body.descripcion;
 
     $var_sql =
-      "INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)";
+      'INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)';
     $var_sql +=
-      " VALUES (" +
+      ' VALUES (' +
       mysqlConnection.escape(orden_servicio) +
       ",'" +
       nombre +
@@ -300,36 +311,41 @@ exports.uploadFile = async (req, res, next) => {
   // Redirect to the initial page
   res.status(200).json({
     success: true,
-    mensaje: "Se recepciono el archivo exitosamente",
+    mensaje: 'Se recepciono el archivo exitosamente',
   });
 };
-
-
 
 //POST upload fotos de archivos - Color Pic
 exports.colorPic = async (req, res, next) => {
   //const token = localStorage.getItem('token');
+  // These values will be the same for all files, move them outside the loop
+  const estado = '1';
 
   for (var i = 0; i < req.files.length; i++) {
-    //Insert into Mysql color
+    //Insert into Mysql color table: Only url will dinamically change through loop
     const nombre = req.body.nombre;
     const descripcion = req.body.descripcion;
     const url = req.files[i].location;
-    const estado = "1";
     const usuario = req.body.usuario;
-    
-    $var_sql = "INSERT INTO color (nombre, descripcion, img_url, estado, usuario )";
-    $var_sql += " VALUES (" + mysqlConnection.escape(nombre) + "," + mysqlConnection.escape(descripcion) + ",'" + url + "','" + estado + "','" + usuario + "') ";
+
+    $var_sql =
+      'INSERT INTO color (nombre, descripcion, img_url, estado, usuario )';
+    $var_sql +=
+      ' VALUES (' +
+      mysqlConnection.escape(nombre) +
+      ',' +
+      mysqlConnection.escape(descripcion) +
+      ",'" +
+      url +
+      "','" +
+      estado +
+      "','" +
+      usuario +
+      "') ";
     //console.log($var_sql);
 
     mysqlConnection.query($var_sql, (err, rows, fields) => {
       if (!err) {
-        /* 
-          res.status(201).json({
-            message_post: "Imagen guardada",
-            nombre: nombre
-          });
-       */
       } else {
         console.log(err);
       }
@@ -338,16 +354,15 @@ exports.colorPic = async (req, res, next) => {
   // Redirect to the initial page
   res.status(201).json({
     success: true,
-    mensaje: "Se recepciono el archivo exitosamente",
+    mensaje: 'Se recepciono el archivo exitosamente',
   });
 };
-
 
 // POST poblar tabla orden_despacho
 exports.post_woo_orden_despacho = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -364,29 +379,45 @@ exports.post_woo_orden_despacho = (req, res, next) => {
   const status = 'por_despachar';
 
   $var_sql =
-    "INSERT INTO orden_despacho (cod_orden_despacho, fecha_creacion, fecha_despacho, tipo_despacho, nombre_cliente, nota_pedido, detalles, status) ";
+    'INSERT INTO orden_despacho (cod_orden_despacho, fecha_creacion, fecha_despacho, tipo_despacho, nombre_cliente, nota_pedido, detalles, status) ';
   $var_sql +=
-    "VALUES ('" + cod_orden_despacho + "','" + fecha_creacion + "','" + fecha_despacho + "','" + tipo_despacho + "','" + nombre_cliente + "','" + nota_pedido + "','" + detalles + "','" + status + "') ";
+    "VALUES ('" +
+    cod_orden_despacho +
+    "','" +
+    fecha_creacion +
+    "','" +
+    fecha_despacho +
+    "','" +
+    tipo_despacho +
+    "','" +
+    nombre_cliente +
+    "','" +
+    nota_pedido +
+    "','" +
+    detalles +
+    "','" +
+    status +
+    "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
-      res
-        .status(201)
-        .json({ message_post: "Información guardada", order_despacho: cod_orden_despacho });
+      res.status(201).json({
+        message_post: 'Información guardada',
+        order_despacho: cod_orden_despacho,
+      });
       //res.json(rows);
     } else {
       console.log(err);
     }
   });
-
 }; //END function
 
 // POST poblar tabla orden_despacho_sku
 exports.post_woo_orden_despacho_sku = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -398,33 +429,29 @@ exports.post_woo_orden_despacho_sku = (req, res, next) => {
   const cantidad = req.body.cantidad;
 
   $var_sql =
-    "INSERT INTO orden_despacho_sku (cod_orden_despacho, sku, cantidad) ";
+    'INSERT INTO orden_despacho_sku (cod_orden_despacho, sku, cantidad) ';
   $var_sql +=
     "VALUES ('" + cod_orden_despacho + "','" + sku + "','" + cantidad + "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
-      res
-        .status(201)
-        .json({ message_post: "Información guardada", order_despacho: cod_orden_despacho });
+      res.status(201).json({
+        message_post: 'Información guardada',
+        order_despacho: cod_orden_despacho,
+      });
       //res.json(rows);
     } else {
       console.log(err);
     }
   });
-
-
-
-
 }; //END function
-
 
 // POST purchased sku from woocommerce ordeners
 exports.post_woo_orden_sku = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -438,31 +465,42 @@ exports.post_woo_orden_sku = (req, res, next) => {
   const color = req.body.color;
   const cantidad = req.body.cantidad;
   const created_at = new Date().toISOString();
-  
+
   $var_sql =
-    "INSERT INTO woo_order_b2c_producto (orden_id, sku, nombre_sku, talla, color, cantidad) ";
+    'INSERT INTO woo_order_b2c_producto (orden_id, sku, nombre_sku, talla, color, cantidad) ';
   $var_sql +=
-    "VALUES ('" + orden_id + "','" + sku + "','" + nombre_sku + "','" + talla + "','" + color + "','" + cantidad + "') ";
+    "VALUES ('" +
+    orden_id +
+    "','" +
+    sku +
+    "','" +
+    nombre_sku +
+    "','" +
+    talla +
+    "','" +
+    color +
+    "','" +
+    cantidad +
+    "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res
         .status(201)
-        .json({ message_post: "Información guardada", orderId: orden_id });
+        .json({ message_post: 'Información guardada', orderId: orden_id });
       //res.json(rows);
     } else {
       console.log(err);
     }
   });
-
 }; //END function
 
 // POST purchased sku from woocommerce ordeners
 exports.post_woo_orden = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -474,39 +512,38 @@ exports.post_woo_orden = (req, res, next) => {
   const fecha_orden = req.body.fecha_orden;
   const estado = req.body.estado;
   const created_at = new Date().toISOString();
-  
-  $var_sql = "INSERT INTO woo_order_b2c_cliente (orden_id, nombre_cliente, fecha_orden, estado) ";
-  $var_sql += "VALUES ('" + orden_id + "','" + nombre_cliente + "','" + fecha_orden + "','" + estado + "') ";
+
+  $var_sql =
+    'INSERT INTO woo_order_b2c_cliente (orden_id, nombre_cliente, fecha_orden, estado) ';
+  $var_sql +=
+    "VALUES ('" +
+    orden_id +
+    "','" +
+    nombre_cliente +
+    "','" +
+    fecha_orden +
+    "','" +
+    estado +
+    "') ";
   console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res
         .status(201)
-        .json({ message_post: "Información guardada", orderId: orden_id });
+        .json({ message_post: 'Información guardada', orderId: orden_id });
       //res.json(rows);
     } else {
       console.log(err);
     }
   });
-
 }; //END function
-
-
-
-
-
-
-
-
-
-
 
 // POST test postHref, redireccionamiento 0 | vanilla JS
 exports.post_href_0 = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -517,80 +554,80 @@ exports.post_href_0 = (req, res, next) => {
   const descripcion_pic = 'Ejemplo descripcion';
 
   var variable_http_end = 'http://localhost:3006';
-   
-  var token_v0 = req.headers['authorization']; 
+
+  var token_v0 = req.headers['authorization'];
   var tokenv = token_v0.slice(7);
   //console.log(tokenv);
-        
-  if(nombre == 'yoshio'){
-        /* Ejecutar Post api 1 */   
-        let todo = {
-          os: os,
+
+  if (nombre == 'yoshio') {
+    /* Ejecutar Post api 1 */
+    let todo = {
+      os: os,
+      nombre: nombre,
+      descripcion: descripcion_pic,
+    };
+
+    fetch(variable_http_end + '/write/href1_image', {
+      method: 'POST',
+      body: JSON.stringify(todo),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + tokenv,
+      },
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        console.log('Success:', result);
+        res.status(201).json({
+          message_post: 'Datos guardados input yoshio',
           nombre: nombre,
-          descripcion: descripcion_pic
-        };
-
-        fetch(variable_http_end + '/write/href1_image', {
-            method: 'POST',
-            body: JSON.stringify(todo),
-            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenv }
-        })
-        .then(response => response.json())
-        .then(result => {
-            console.log(result);
-            console.log('Success:', result);
-            res.status(201).json({
-              message_post: "Datos guardados input yoshio",
-              nombre: nombre,
-            });
-        })
-        .catch(error => {
-            console.error('Error:', error);
         });
-  }else{
-      let todo = {
-        codigo: 'ejemplo',
-        categoria :'cat_ejemplo',
-        nombre: nombre,
-        estado: 'activo'
-      };
-      fetch(variable_http_end + '/write/href2_supplier', {
-        method: 'POST',
-        body: JSON.stringify(todo),
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenv }
       })
-      .then(response => response.json())
-      .then(result => {
-          console.log(result);
-          console.log('Success:', result);
-          res.status(201).json({
-            message_post: "Datos guardados input yoshio",
-            nombre: nombre,
-          });
-      })
-      .catch(error => {
-          console.error('Error:', error);
+      .catch((error) => {
+        console.error('Error:', error);
       });
-  
-  }//End Else
+  } else {
+    let todo = {
+      codigo: 'ejemplo',
+      categoria: 'cat_ejemplo',
+      nombre: nombre,
+      estado: 'activo',
+    };
+    fetch(variable_http_end + '/write/href2_supplier', {
+      method: 'POST',
+      body: JSON.stringify(todo),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + tokenv,
+      },
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        console.log('Success:', result);
+        res.status(201).json({
+          message_post: 'Datos guardados input yoshio',
+          nombre: nombre,
+        });
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
+  } //End Else
 }; //END function
-
-
-
-
-
 
 // POST test postHref, redireccionamiento 1 | Tabla:tb_imagen
 exports.post_href_1 = (req, res, next) => {
   const errors = validationResult(req);
-  
+
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
   }
-  
+
   //parametros, values to insert
   const orden_servicio = 'prueba href';
   const nombre = req.body.nombre;
@@ -598,14 +635,26 @@ exports.post_href_1 = (req, res, next) => {
   const estado = 'prueba href';
   const descripcion = 'prueba href';
 
-  $var_sql = "INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)";
-  $var_sql += " VALUES ('" + orden_servicio + "','" + nombre + "','" + url + "','" + estado + "','" + descripcion + "') ";
+  $var_sql =
+    'INSERT INTO tb_imagen (orden_servicio, nombre, url, estado, descripcion)';
+  $var_sql +=
+    " VALUES ('" +
+    orden_servicio +
+    "','" +
+    nombre +
+    "','" +
+    url +
+    "','" +
+    estado +
+    "','" +
+    descripcion +
+    "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res.status(201).json({
-        message_post: "Datos guardados",
+        message_post: 'Datos guardados',
         nombre: nombre,
       });
       //res.json(rows);
@@ -615,12 +664,11 @@ exports.post_href_1 = (req, res, next) => {
   });
 }; //END function
 
-
 // POST test postHref, redireccionamiento 2 | Tabla:supplier
 exports.post_href_2 = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    const error = new Error("Validation fallo.");
+    const error = new Error('Validation fallo.');
     error.statusCode = 422;
     error.data = errors.array();
     throw error;
@@ -632,14 +680,23 @@ exports.post_href_2 = (req, res, next) => {
   const nombre = req.body.nombre;
   const estado = 'prueba href';
 
-  $var_sql = "INSERT INTO supplier (codigo, categoria, nombre, estado)";
-  $var_sql += " VALUES ('" + codigo + "','" + categoria + "','" + nombre + "','" + estado + "') ";
+  $var_sql = 'INSERT INTO supplier (codigo, categoria, nombre, estado)';
+  $var_sql +=
+    " VALUES ('" +
+    codigo +
+    "','" +
+    categoria +
+    "','" +
+    nombre +
+    "','" +
+    estado +
+    "') ";
   //console.log($var_sql);
 
   mysqlConnection.query($var_sql, (err, rows, fields) => {
     if (!err) {
       res.status(201).json({
-        message_post: "Datos guardados",
+        message_post: 'Datos guardados',
         nombre: nombre,
       });
       //res.json(rows);
@@ -648,3 +705,156 @@ exports.post_href_2 = (req, res, next) => {
     }
   });
 }; //END function
+
+//POST upload images from Review Form
+exports.fimareview = async (req, res, next) => {
+  //const token = localStorage.getItem('token');
+  //console.log(req.body);
+  for (var i = 0; i < req.files.length; i++) {
+    //Insert into Mysql
+
+    const imgurl = req.files[i].location; //ponerle condicional
+    const star_score = req.body.star_score;
+    const review_title = req.body.review_title;
+    const review_descrip = req.body.review_descrip;
+    const customer_name = req.body.customer_name;
+    const customer_email = req.body.customer_email;
+    const customer_ageRange = req.body.customer_ageRange;
+    const product_size = req.body.product_size;
+    const product_size_rate = req.body.product_size_rate;
+    const BoxerValue = req.body.checkBoxerValue;
+    const hipsterValue = req.body.hipsterValue;
+    const highBriefValue = req.body.highBriefValue;
+    const origen_fimaweb = req.body.origen_fimaweb;
+    const created_at = new Date().toISOString().split('T')[0];
+
+    /*console.log(
+      star_score,
+      review_title,
+      review_descrip,
+      customer_name,
+      customer_email,
+      customer_ageRange,
+      product_size,
+      product_size_rate,
+      BoxerValue,
+      hipsterValue,
+      highBriefValue,
+      imgurl
+    );*/
+
+    $var_sql =
+      'INSERT INTO fima_reviewform (star_score, review_title, review_descrip, customer_name, customer_email, customer_ageRange, product_size, product_size_rate, BoxerValue, hipsterValue, highBriefValue, imgurl, origen_fimaweb, created_at)';
+    $var_sql +=
+      ' VALUES (' +
+      mysqlConnection.escape(star_score) +
+      ',' +
+      mysqlConnection.escape(review_title) +
+      ',' +
+      mysqlConnection.escape(review_descrip) +
+      ',' +
+      mysqlConnection.escape(customer_name) +
+      ',' +
+      mysqlConnection.escape(customer_email) +
+      ',' +
+      mysqlConnection.escape(customer_ageRange) +
+      ',' +
+      mysqlConnection.escape(product_size) +
+      ',' +
+      mysqlConnection.escape(product_size_rate) +
+      ',' +
+      mysqlConnection.escape(BoxerValue) +
+      ',' +
+      mysqlConnection.escape(hipsterValue) +
+      ',' +
+      mysqlConnection.escape(highBriefValue) +
+      ',' +
+      mysqlConnection.escape(imgurl) +
+      ',' +
+      mysqlConnection.escape(origen_fimaweb) +
+      ',' +
+      mysqlConnection.escape(created_at) +
+      ')';
+
+    mysqlConnection.query($var_sql, (err, rows, fields) => {
+      if (!err) {
+      } else {
+        console.log(err);
+      }
+    });
+  } //END Loop
+  // Redirect to the initial page
+  res.status(201).json({
+    success: true,
+    mensaje: 'Se recepciono el archivo exitosamente',
+  });
+};
+
+//POST upload images from Review Form
+exports.fimareview_nopics = async (req, res, next) => {
+  //const token = localStorage.getItem('token');
+
+  //Insert into Mysql
+
+  for (var i = 0; i < 1; i++) {
+    const imgurl = '-';
+    const star_score = req.body.star_score;
+    const review_title = req.body.review_title;
+    const review_descrip = req.body.review_descrip;
+    const customer_name = req.body.customer_name;
+    const customer_email = req.body.customer_email;
+    const customer_ageRange = req.body.customer_ageRange;
+    const product_size = req.body.product_size;
+    const product_size_rate = req.body.product_size_rate;
+    const BoxerValue = req.body.checkBoxerValue;
+    const hipsterValue = req.body.hipsterValue;
+    const highBriefValue = req.body.highBriefValue;
+    const origen_fimaweb = req.body.origen_fimaweb;
+    const created_at = new Date().toISOString().split('T')[0];
+
+    $var_sql =
+      'INSERT INTO fima_reviewform (star_score, review_title, review_descrip, customer_name, customer_email, customer_ageRange, product_size, product_size_rate, BoxerValue, hipsterValue, highBriefValue, imgurl, origen_fimaweb, created_at)';
+    $var_sql +=
+      ' VALUES (' +
+      mysqlConnection.escape(star_score) +
+      ',' +
+      mysqlConnection.escape(review_title) +
+      ',' +
+      mysqlConnection.escape(review_descrip) +
+      ',' +
+      mysqlConnection.escape(customer_name) +
+      ',' +
+      mysqlConnection.escape(customer_email) +
+      ',' +
+      mysqlConnection.escape(customer_ageRange) +
+      ',' +
+      mysqlConnection.escape(product_size) +
+      ',' +
+      mysqlConnection.escape(product_size_rate) +
+      ',' +
+      mysqlConnection.escape(BoxerValue) +
+      ',' +
+      mysqlConnection.escape(hipsterValue) +
+      ',' +
+      mysqlConnection.escape(highBriefValue) +
+      ',' +
+      mysqlConnection.escape(imgurl) +
+      ',' +
+      mysqlConnection.escape(origen_fimaweb) +
+      ',' +
+      mysqlConnection.escape(created_at) +
+      ')';
+
+    mysqlConnection.query($var_sql, (err, rows, fields) => {
+      if (!err) {
+      } else {
+        console.log(err);
+      }
+    });
+  } //END LOOP
+  // Redirect to the initial page
+  res.status(201).json({
+    success: true,
+    mensaje: 'Se recepciono el archivo exitosamente',
+  });
+};

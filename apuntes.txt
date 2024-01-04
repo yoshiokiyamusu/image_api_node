@@ -42,7 +42,7 @@ POST: node-docker-veruno.herokuapp.com/new-product
 
 
 
-::: Apuntes para get_mysql_v2 :::::::::::::::::::::::::::::::::::::::::::::
+::: Apuntes para get_mysql_v3 Github :::::::::::::::::::::::::::::::::::::::::::::
 To execute: npm run dev
 
 //-----para guardar ---------------------------------------------------------------
