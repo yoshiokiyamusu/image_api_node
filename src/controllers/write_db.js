@@ -1,3 +1,4 @@
+require('dotenv').config();
 var FormData = require('form-data');
 const fetch = require('node-fetch');
 
@@ -11,6 +12,8 @@ const isAuth = require('../middleware/is-auth'); //para ponerle restriccion de t
 const fs = require('fs');
 const path = require('path');
 const { upload, s3 } = require('../libs/multer');
+
+const API_KEY_OPENAI = process.env.API_KEY_OPENAI;
 
 // POST agregar nuevo estado a la orden de servicio
 exports.post_os_status = (req, res, next) => {
@@ -707,6 +710,75 @@ exports.post_href_2 = (req, res, next) => {
 }; //END function
 
 //POST upload images from Review Form
+exports.fimareview_nopics = async (req, res, next) => {
+  //const token = localStorage.getItem('token');
+
+  //Insert into Mysql
+
+  for (var i = 0; i < 1; i++) {
+    const imgurl = '-';
+    const star_score = req.body.star_score;
+    const review_title = req.body.review_title;
+    const review_descrip = req.body.review_descrip;
+    const customer_name = req.body.customer_name;
+    const customer_email = req.body.customer_email;
+    const customer_ageRange = req.body.customer_ageRange;
+    const product_size = req.body.product_size;
+    const product_size_rate = req.body.product_size_rate;
+    const BoxerValue = req.body.checkBoxerValue;
+    const hipsterValue = req.body.hipsterValue;
+    const highBriefValue = req.body.highBriefValue;
+    const origen_fimaweb = req.body.origen_fimaweb;
+    const created_at = new Date().toISOString().split('T')[0];
+
+    $var_sql =
+      'INSERT INTO fima_reviewform (star_score, review_title, review_descrip, customer_name, customer_email, customer_ageRange, product_size, product_size_rate, BoxerValue, hipsterValue, highBriefValue, imgurl, origen_fimaweb, created_at)';
+    $var_sql +=
+      ' VALUES (' +
+      mysqlConnection.escape(star_score) +
+      ',' +
+      mysqlConnection.escape(review_title) +
+      ',' +
+      mysqlConnection.escape(review_descrip) +
+      ',' +
+      mysqlConnection.escape(customer_name) +
+      ',' +
+      mysqlConnection.escape(customer_email) +
+      ',' +
+      mysqlConnection.escape(customer_ageRange) +
+      ',' +
+      mysqlConnection.escape(product_size) +
+      ',' +
+      mysqlConnection.escape(product_size_rate) +
+      ',' +
+      mysqlConnection.escape(BoxerValue) +
+      ',' +
+      mysqlConnection.escape(hipsterValue) +
+      ',' +
+      mysqlConnection.escape(highBriefValue) +
+      ',' +
+      mysqlConnection.escape(imgurl) +
+      ',' +
+      mysqlConnection.escape(origen_fimaweb) +
+      ',' +
+      mysqlConnection.escape(created_at) +
+      ')';
+
+    mysqlConnection.query($var_sql, (err, rows, fields) => {
+      if (!err) {
+      } else {
+        console.log(err);
+      }
+    });
+  } //END LOOP
+  // Redirect to the initial page
+  res.status(201).json({
+    success: true,
+    mensaje: 'Se recepciono el archivo exitosamente',
+  });
+};
+
+//POST upload images from Review Form
 exports.fimareview = async (req, res, next) => {
   //const token = localStorage.getItem('token');
   //console.log(req.body);
@@ -790,71 +862,144 @@ exports.fimareview = async (req, res, next) => {
   });
 };
 
-//POST upload images from Review Form
-exports.fimareview_nopics = async (req, res, next) => {
-  //const token = localStorage.getItem('token');
-
-  //Insert into Mysql
-
-  for (var i = 0; i < 1; i++) {
-    const imgurl = '-';
-    const star_score = req.body.star_score;
-    const review_title = req.body.review_title;
-    const review_descrip = req.body.review_descrip;
-    const customer_name = req.body.customer_name;
-    const customer_email = req.body.customer_email;
-    const customer_ageRange = req.body.customer_ageRange;
-    const product_size = req.body.product_size;
-    const product_size_rate = req.body.product_size_rate;
-    const BoxerValue = req.body.checkBoxerValue;
-    const hipsterValue = req.body.hipsterValue;
-    const highBriefValue = req.body.highBriefValue;
-    const origen_fimaweb = req.body.origen_fimaweb;
+//POST upload images from IA Test Js html simple web
+exports.imgpic_test_ia = async (req, res, next) => {
+  console.log(req.body);
+  for (var i = 0; i < req.files.length; i++) {
+    const imgurl = req.files[i].location; //ponerle condicional
+    const category = 'testcategory';
+    const description_user = req.body.review_descrip;
+    const question = description_user;
     const created_at = new Date().toISOString().split('T')[0];
 
-    $var_sql =
-      'INSERT INTO fima_reviewform (star_score, review_title, review_descrip, customer_name, customer_email, customer_ageRange, product_size, product_size_rate, BoxerValue, hipsterValue, highBriefValue, imgurl, origen_fimaweb, created_at)';
-    $var_sql +=
-      ' VALUES (' +
-      mysqlConnection.escape(star_score) +
-      ',' +
-      mysqlConnection.escape(review_title) +
-      ',' +
-      mysqlConnection.escape(review_descrip) +
-      ',' +
-      mysqlConnection.escape(customer_name) +
-      ',' +
-      mysqlConnection.escape(customer_email) +
-      ',' +
-      mysqlConnection.escape(customer_ageRange) +
-      ',' +
-      mysqlConnection.escape(product_size) +
-      ',' +
-      mysqlConnection.escape(product_size_rate) +
-      ',' +
-      mysqlConnection.escape(BoxerValue) +
-      ',' +
-      mysqlConnection.escape(hipsterValue) +
-      ',' +
-      mysqlConnection.escape(highBriefValue) +
-      ',' +
-      mysqlConnection.escape(imgurl) +
-      ',' +
-      mysqlConnection.escape(origen_fimaweb) +
-      ',' +
-      mysqlConnection.escape(created_at) +
-      ')';
+    console.log(imgurl);
 
-    mysqlConnection.query($var_sql, (err, rows, fields) => {
-      if (!err) {
-      } else {
-        console.log(err);
-      }
-    });
-  } //END LOOP
-  // Redirect to the initial page
+    //Wait for Open AI response
+    await getOpenAIResponse(question, imgurl)
+      .then((response) => {
+        const description_ai = response.choices[0].message.content;
+        //SQL Insert Operation
+        $var_sql =
+          'INSERT INTO train_pic_ai (category, description_user, description_ai, imgurl, created_at)';
+        $var_sql +=
+          ' VALUES (' +
+          mysqlConnection.escape(category) +
+          ',' +
+          mysqlConnection.escape(description_user) +
+          ',' +
+          mysqlConnection.escape(description_ai) +
+          ',' +
+          mysqlConnection.escape(imgurl) +
+          ',' +
+          mysqlConnection.escape(created_at) +
+          ')';
+        mysqlConnection.query($var_sql, (err, rows, fields) => {
+          console.log($var_sql);
+          if (!err) {
+          } else {
+            console.log(err);
+          }
+        });
+      })
+      .catch((error) => {
+        console.error('Error fetching OpenAI response:', error);
+      });
+  } //END For Loop
   res.status(201).json({
     success: true,
     mensaje: 'Se recepciono el archivo exitosamente',
   });
+};
+
+async function getOpenAIResponse(prompt, imgurl) {
+  const response = await fetch(`https://api.openai.com/v1/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${API_KEY_OPENAI}`,
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o',
+
+      messages: [
+        {
+          role: 'user',
+          //content: 'give a random example of programming language',
+          content: [
+            { type: 'text', text: prompt },
+            {
+              type: 'image_url',
+              image_url: { url: imgurl },
+            },
+          ],
+        },
+      ],
+      max_tokens: 20, // Set max_tokens here
+    }),
+  });
+
+  const data = await response.json();
+  return data;
+}
+
+
+
+//POST upload images from Gradio web app
+exports.imgpic_test_1 = async (req, res, next) => {
+  console.log(req.body);
+
+  // Safety check to ensure files exist
+  if (!req.files || req.files.length === 0) {
+    return res.status(400).json({
+      success: false,
+      mensaje: 'No se recibieron archivos',
+    });
+  }
+
+  try {
+    const category = 'Gradio App';
+    const description_user = req.body.review_descrip || '';
+    const description_ai = 'some_ai_description_placeholder'; // Fixed: Defined missing variable
+    const created_at = new Date().toISOString().split('T')[0];
+
+    // Using a regular loop, but you can track queries if needed.
+    for (let i = 0; i < req.files.length; i++) {
+      const imgurl = req.files[i].location; // Ponerle condicional si es necesario
+      if (!imgurl) continue; 
+
+      console.log(`Processing image URL: ${imgurl}`);
+
+      // Fixed: Using standard JS variable names and Parameterized Query (safer than escape)
+      const sql = `
+        INSERT INTO train_pic_ai (category, description_user, description_ai, imgurl, created_at) 
+        VALUES (?, ?, ?, ?, ?)
+      `;
+      
+      const values = [category, description_user, description_ai, imgurl, created_at];
+
+      mysqlConnection.query(sql, values, (err, rows, fields) => {
+        if (err) {
+          console.error('Database insertion error:', err);
+          // Note: Because this callback is async, it logs the error but won't stop the loop.
+        } else {
+          console.log(`Successfully inserted row for image ${i + 1}`);
+        }
+      });
+    }
+
+    // Moved outside the loop, but keep in mind mysqlConnection.query is callback-based.
+    // If you want to wait for ALL queries to finish perfectly before responding,
+    // you should look into wrapping mysql queries in Promises (util.promisify) and using Promise.all().
+    return res.status(201).json({
+      success: true,
+      mensaje: 'Se recepciono el archivo exitosamente',
+    });
+
+  } catch (error) {
+    console.error('Server error:', error);
+    return res.status(500).json({
+      success: false,
+      mensaje: 'Error interno del servidor',
+    });
+  }
 };

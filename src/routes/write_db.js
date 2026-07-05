@@ -110,4 +110,10 @@ router.post('/fimareview', upload, writeController.fimareview); //isAuth,
 // POST http://localhost:3006/write/fimareview_nopics | Post cargar fotos docs en Digital Ocean
 router.post('/fimareview_nopics', upload, writeController.fimareview_nopics); //isAuth,
 
+// POST http://localhost:3006/write/imgpic-test-ia | Post cargar fotos docs en Digital Ocean
+router.post('/imgpic-test-ia', upload, writeController.imgpic_test_ia); //isAuth,
+
+// POST http://localhost:3006/write/imgpic-test-gr | Post cargar fotos docs en Digital Ocean
+router.post('/imgpic-test-gr', upload, writeController.imgpic_test_1); //isAuth,
+
 module.exports = router;
